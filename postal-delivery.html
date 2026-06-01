@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title id="pageTitle">Почта жеткізу | Қазпочта</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fc;
+            padding-top: 90px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        header {
+            background: #0033a0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #ffcc00;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: none;
+            color: white;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .lang-btn.active {
+            background: #ffcc00;
+            color: #0033a0;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #0033a0, #00a3e0);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+        }
+
+        .info-block {
+            background: #e8eeff;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 40px auto;
+            border-left: 6px solid #0033a0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-block h3 {
+            color: #0033a0;
+            margin-bottom: 15px;
+        }
+
+        .info-block ul {
+            margin-left: 20px;
+        }
+
+        .contact-form {
+            padding: 70px 20px;
+            background: #eef2ff;
+            margin-top: 60px;
+        }
+
+        .contact-form h2 {
+            text-align: center;
+            color: #0033a0;
+            margin-bottom: 40px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background: #0033a0;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            display: block;
+            margin: 10px auto 0 auto;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        @media (max-width:768px) {
+            .header-content {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            form {
+                padding: 25px;
+            }
+        }
+
+        .table-section {
+            margin: 50px auto;
+            overflow-x: auto;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .price-table th,
+        .price-table td {
+            padding: 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .price-table th {
+            background: #0033a0;
+            color: white;
+        }
+
+        #goodsTable {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        #goodsTable th,
+        #goodsTable td {
+            padding: 14px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        #goodsTable th {
+            background: #0033a0;
+            color: white;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="c:\Users\polat\Desktop\Диплом\Сайт\Изображения\images-removebg-preview.png" alt="Қазпочта логотипі">
+                <span id="logoText">Қазпочта АҚ</span>
+            </div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="kk">ҚАЗ</button>
+                <button class="lang-btn" data-lang="ru">РУС</button>
+                <button class="lang-btn" data-lang="en">ENG</button>
+            </div>
+            <nav>
+                <a id="navHome" href="index.html">Басты бет</a>
+                <a id="navMail" href="postal-delivery.html">Почта жеткізу</a>
+                <a id="navMoney" href="money-transfers.html">Аударымдар</a>
+                <a id="navLogistics" href="logistics.html">Логистика</a>
+                <a id="navBanking" href="banking.html">Банк ісі</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 id="pageHeaderTitle">✉️ Почта жеткізу</h1>
+            <p id="pageHeaderDesc">Жеткізуді онлайн бақылау және тарифтермен танысу</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="info-block">
+            <h3 id="infoTitle"><i class="fas fa-info-circle"></i> Бұл бетте не істеуге болады?</h3>
+            <ul>
+                <li id="info1">📌 Трек-нөмір арқылы жеткізуді қадағалау</li>
+                <li id="info2">📌 Тарифтер кестесімен танысу</li>
+                <li id="info3">📌 Онлайн сұрақ қалдыру</li>
+            </ul>
+        </div>
+    </div>
+
+    <div style="width:90%; max-width:1100px; margin:40px auto; text-align:center;">
+        <input type="text" id="searchInput" class="search-box" placeholder="Товар номерін іздеу..." onkeyup="searchTable()">
+        <div style="overflow-x:auto;">
+            <table id="goodsTable">
+                <thead>
+                    <tr>
+                        <th id="goodsTh1">Товар №</th>
+                        <th id="goodsTh2">Қайдан</th>
+                        <th id="goodsTh3">Қайда</th>
+                        <th id="goodsTh4">Орны</th>
+                        <th id="goodsTh5">Статус</th>
+                    </tr>
+                </thead>
+                <tbody id="goodsTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="container table-section">
+        <h3 id="tableTitle">💰 Тарифтер кестесі</h3>
+        <table class="price-table">
+            <thead>
+                <tr>
+                    <th id="th1">Жеткізу түрі</th>
+                    <th id="th2">Салмағы</th>
+                    <th id="th3">Бағасы (₸)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="row1Type">Хат (қарапайым)</td>
+                    <td id="row1Weight">20 г дейін</td>
+                    <td>150 ₸</td>
+                </tr>
+                <tr>
+                    <td id="row2Type">Хат (тапсырысты)</td>
+                    <td id="row2Weight">20 г дейін</td>
+                    <td>250 ₸</td>
+                </tr>
+                <tr>
+                    <td id="row3Type">Бандероль</td>
+                    <td id="row3Weight">1 кг дейін</td>
+                    <td>500 ₸</td>
+                </tr>
+                <tr>
+                    <td id="row4Type">Шағын пакет</td>
+                    <td id="row4Weight">2 кг дейін</td>
+                    <td>900 ₸</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section class="contact-form">
+        <div class="container">
+            <h2 id="contactTitle">📞 Бізбен хабарласыңыз</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label id="labelName" for="name">Аты-жөніңіз</label>
+                    <input type="text" id="name" placeholder="Атыңызды енгізіңіз" required>
+                </div>
+                <div class="form-group">
+                    <label id="labelEmail" for="email">Электронды пошта</label>
+                    <input type="email" id="email" placeholder="example@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label id="labelMessage" for="message">Хабарлама</label>
+                    <textarea id="message" rows="5" placeholder="Сұрағыңызды жазыңыз..." required></textarea>
+                </div>
+                <button type="submit" id="submitBtn" class="submit-btn">Жіберу</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p id="footerText">© <span id="year"></span> «Қазпочта» АҚ | Почта жеткізу бөлімі</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // === КЕСТЕ ДЕРЕКТЕРІ ===
+        const goodsData = [
+            { id: 'KZ1001', from: 'Алматы', to: 'Астана', locationRaw: 'ГОПС 7, 1 ряд, 1 ячейка', statusCode: 'delivered' },
+            { id: 'KZ1002', from: 'Шымкент', to: 'Қарағанды', locationRaw: 'ГОПС 3, 2 ряд, 5 ячейка', statusCode: 'onway' },
+            { id: 'KZ1003', from: 'Тараз', to: 'Алматы', locationRaw: 'ГОПС 1, 4 ряд, 2 ячейка', statusCode: 'delayed' },
+            { id: 'KZ1004', from: 'Астана', to: 'Ақтөбе', locationRaw: 'ГОПС 2, 1 ряд, 9 ячейка', statusCode: 'delivered' },
+            { id: 'KZ1005', from: 'Павлодар', to: 'Көкшетау', locationRaw: 'ГОПС 5, 3 ряд, 4 ячейка', statusCode: 'onway' },
+            { id: 'KZ1006', from: 'Семей', to: 'Алматы', locationRaw: 'ГОПС 8, 6 ряд, 3 ячейка', statusCode: 'delivered' },
+            { id: 'KZ1007', from: 'Ақтау', to: 'Атырау', locationRaw: 'ГОПС 4, 2 ряд, 8 ячейка', statusCode: 'delayed' },
+            { id: 'KZ1008', from: 'Қостанай', to: 'Шымкент', locationRaw: 'ГОПС 9, 5 ряд, 7 ячейка', statusCode: 'onway' },
+            { id: 'KZ1009', from: 'Орал', to: 'Тараз', locationRaw: 'ГОПС 6, 7 ряд, 1 ячейка', statusCode: 'delivered' },
+            { id: 'KZ1010', from: 'Алматы', to: 'Петропавл', locationRaw: 'ГОПС 10, 2 ряд, 6 ячейка', statusCode: 'onway' }
+        ];
+
+        // === ОРЫН АУДАРМАЛАРЫ ===
+        const locationTranslations = {
+            kk: {
+                'ГОПС 7, 1 ряд, 1 ячейка': 'ГОПС 7, 1 қатар, 1 ұяшық',
+                'ГОПС 3, 2 ряд, 5 ячейка': 'ГОПС 3, 2 қатар, 5 ұяшық',
+                'ГОПС 1, 4 ряд, 2 ячейка': 'ГОПС 1, 4 қатар, 2 ұяшық',
+                'ГОПС 2, 1 ряд, 9 ячейка': 'ГОПС 2, 1 қатар, 9 ұяшық',
+                'ГОПС 5, 3 ряд, 4 ячейка': 'ГОПС 5, 3 қатар, 4 ұяшық',
+                'ГОПС 8, 6 ряд, 3 ячейка': 'ГОПС 8, 6 қатар, 3 ұяшық',
+                'ГОПС 4, 2 ряд, 8 ячейка': 'ГОПС 4, 2 қатар, 8 ұяшық',
+                'ГОПС 9, 5 ряд, 7 ячейка': 'ГОПС 9, 5 қатар, 7 ұяшық',
+                'ГОПС 6, 7 ряд, 1 ячейка': 'ГОПС 6, 7 қатар, 1 ұяшық',
+                'ГОПС 10, 2 ряд, 6 ячейка': 'ГОПС 10, 2 қатар, 6 ұяшық'
+            },
+            ru: {
+                'ГОПС 7, 1 ряд, 1 ячейка': 'ГОПС 7, 1 ряд, 1 ячейка',
+                'ГОПС 3, 2 ряд, 5 ячейка': 'ГОПС 3, 2 ряд, 5 ячейка',
+                'ГОПС 1, 4 ряд, 2 ячейка': 'ГОПС 1, 4 ряд, 2 ячейка',
+                'ГОПС 2, 1 ряд, 9 ячейка': 'ГОПС 2, 1 ряд, 9 ячейка',
+                'ГОПС 5, 3 ряд, 4 ячейка': 'ГОПС 5, 3 ряд, 4 ячейка',
+                'ГОПС 8, 6 ряд, 3 ячейка': 'ГОПС 8, 6 ряд, 3 ячейка',
+                'ГОПС 4, 2 ряд, 8 ячейка': 'ГОПС 4, 2 ряд, 8 ячейка',
+                'ГОПС 9, 5 ряд, 7 ячейка': 'ГОПС 9, 5 ряд, 7 ячейка',
+                'ГОПС 6, 7 ряд, 1 ячейка': 'ГОПС 6, 7 ряд, 1 ячейка',
+                'ГОПС 10, 2 ряд, 6 ячейка': 'ГОПС 10, 2 ряд, 6 ячейка'
+            },
+            en: {
+                'ГОПС 7, 1 ряд, 1 ячейка': 'GPС 7, row 1, cell 1',
+                'ГОПС 3, 2 ряд, 5 ячейка': 'GPС 3, row 2, cell 5',
+                'ГОПС 1, 4 ряд, 2 ячейка': 'GPС 1, row 4, cell 2',
+                'ГОПС 2, 1 ряд, 9 ячейка': 'GPС 2, row 1, cell 9',
+                'ГОПС 5, 3 ряд, 4 ячейка': 'GPС 5, row 3, cell 4',
+                'ГОПС 8, 6 ряд, 3 ячейка': 'GPС 8, row 6, cell 3',
+                'ГОПС 4, 2 ряд, 8 ячейка': 'GPС 4, row 2, cell 8',
+                'ГОПС 9, 5 ряд, 7 ячейка': 'GPС 9, row 5, cell 7',
+                'ГОПС 6, 7 ряд, 1 ячейка': 'GPС 6, row 7, cell 1',
+                'ГОПС 10, 2 ряд, 6 ячейка': 'GPС 10, row 2, cell 6'
+            }
+        };
+
+        const cityTranslations = {
+            kk: { 'Алматы': 'Алматы', 'Астана': 'Астана', 'Шымкент': 'Шымкент', 'Қарағанды': 'Қарағанды', 'Тараз': 'Тараз', 'Ақтөбе': 'Ақтөбе', 'Павлодар': 'Павлодар', 'Көкшетау': 'Көкшетау', 'Семей': 'Семей', 'Ақтау': 'Ақтау', 'Атырау': 'Атырау', 'Қостанай': 'Қостанай', 'Орал': 'Орал', 'Петропавл': 'Петропавл' },
+            ru: { 'Алматы': 'Алматы', 'Астана': 'Астана', 'Шымкент': 'Шымкент', 'Қарағанды': 'Караганда', 'Тараз': 'Тараз', 'Ақтөбе': 'Актобе', 'Павлодар': 'Павлодар', 'Көкшетау': 'Кокшетау', 'Семей': 'Семей', 'Ақтау': 'Актау', 'Атырау': 'Атырау', 'Қостанай': 'Костанай', 'Орал': 'Уральск', 'Петропавл': 'Петропавловск' },
+            en: { 'Алматы': 'Almaty', 'Астана': 'Astana', 'Шымкент': 'Shymkent', 'Қарағанды': 'Karaganda', 'Тараз': 'Taraz', 'Ақтөбе': 'Aktobe', 'Павлодар': 'Pavlodar', 'Көкшетау': 'Kokshetau', 'Семей': 'Semey', 'Ақтау': 'Aktau', 'Атырау': 'Atyrau', 'Қостанай': 'Kostanay', 'Орал': 'Oral', 'Петропавл': 'Petropavl' }
+        };
+
+        // === ТОЛЫҚ АУДАРМАЛАР ===
+        const translations = {
+            kk: {
+                logoText: 'Қазпочта АҚ', navHome: 'Басты бет', navMail: 'Почта жеткізу', navMoney: 'Аударымдар', navLogistics: 'Логистика', navBanking: 'Банк ісі',
+                pageHeaderTitle: '✉️ Почта жеткізу', pageHeaderDesc: 'Жеткізуді онлайн бақылау және тарифтермен танысу',
+                infoTitle: 'Бұл бетте не істеуге болады?', info1: '📌 Трек-нөмір арқылы жеткізуді қадағалау', info2: '📌 Тарифтер кестесімен танысу', info3: '📌 Онлайн сұрақ қалдыру',
+                goodsTh1: 'Товар №', goodsTh2: 'Қайдан', goodsTh3: 'Қайда', goodsTh4: 'Орны', goodsTh5: 'Статус',
+                tableTitle: '💰 Тарифтер кестесі', th1: 'Жеткізу түрі', th2: 'Салмағы', th3: 'Бағасы (₸)',
+                row1Type: 'Хат (қарапайым)', row1Weight: '20 г дейін', row2Type: 'Хат (тапсырысты)', row2Weight: '20 г дейін',
+                row3Type: 'Бандероль', row3Weight: '1 кг дейін', row4Type: 'Шағын пакет', row4Weight: '2 кг дейін',
+                contactTitle: '📞 Бізбен хабарласыңыз', labelName: 'Аты-жөніңіз', labelEmail: 'Электронды пошта', labelMessage: 'Хабарлама', submitBtn: 'Жіберу',
+                footerText: '«Қазпочта» АҚ | Почта жеткізу бөлімі', searchPlaceholder: 'Товар номерін іздеу...',
+                statuses: { delivered: '✅ Жеткізілді', onway: '🚚 Жолда', delayed: '⏰ Кешікті' },
+                alertMsg: 'Рахмет! Сіздің хабарламаңыз қабылданды.',
+                namePlaceholder: 'Атыңызды енгізіңіз', emailPlaceholder: 'example@mail.com', msgPlaceholder: 'Сұрағыңызды жазыңыз...'
+            },
+            ru: {
+                logoText: 'АО Казпочта', navHome: 'Главная', navMail: 'Почтовая доставка', navMoney: 'Денежные переводы', navLogistics: 'Логистика', navBanking: 'Банковские услуги',
+                pageHeaderTitle: '✉️ Почтовая доставка', pageHeaderDesc: 'Онлайн отслеживание отправлений и тарифы',
+                infoTitle: 'Что можно сделать на этой странице?', info1: '📌 Отследить отправление по трек-номеру', info2: '📌 Ознакомиться с таблицей тарифов', info3: '📌 Оставить онлайн-вопрос',
+                goodsTh1: '№ товара', goodsTh2: 'Откуда', goodsTh3: 'Куда', goodsTh4: 'Место', goodsTh5: 'Статус',
+                tableTitle: '💰 Таблица тарифов', th1: 'Тип отправления', th2: 'Вес', th3: 'Цена (₸)',
+                row1Type: 'Письмо (простое)', row1Weight: 'до 20 г', row2Type: 'Письмо (заказное)', row2Weight: 'до 20 г',
+                row3Type: 'Бандероль', row3Weight: 'до 1 кг', row4Type: 'Мелкий пакет', row4Weight: 'до 2 кг',
+                contactTitle: '📞 Свяжитесь с нами', labelName: 'Ваше имя', labelEmail: 'Электронная почта', labelMessage: 'Сообщение', submitBtn: 'Отправить',
+                footerText: 'АО Казпочта | Отдел почтовой доставки', searchPlaceholder: 'Поиск номера товара...',
+                statuses: { delivered: '✅ Доставлено', onway: '🚚 В пути', delayed: '⏰ Задержано' },
+                alertMsg: 'Спасибо! Ваше сообщение принято.',
+                namePlaceholder: 'Введите ваше имя', emailPlaceholder: 'example@mail.com', msgPlaceholder: 'Напишите ваш вопрос...'
+            },
+            en: {
+                logoText: 'Kazpost JSC', navHome: 'Home', navMail: 'Mail Delivery', navMoney: 'Money Transfers', navLogistics: 'Logistics', navBanking: 'Banking',
+                pageHeaderTitle: '✉️ Mail Delivery', pageHeaderDesc: 'Online shipment tracking and tariffs',
+                infoTitle: 'What can you do on this page?', info1: '📌 Track your shipment by tracking number', info2: '📌 View tariff table', info3: '📌 Leave an online inquiry',
+                goodsTh1: 'Product №', goodsTh2: 'From', goodsTh3: 'To', goodsTh4: 'Location', goodsTh5: 'Status',
+                tableTitle: '💰 Tariff Table', th1: 'Shipment Type', th2: 'Weight', th3: 'Price (₸)',
+                row1Type: 'Letter (regular)', row1Weight: 'up to 20 g', row2Type: 'Letter (registered)', row2Weight: 'up to 20 g',
+                row3Type: 'Parcel', row3Weight: 'up to 1 kg', row4Type: 'Small package', row4Weight: 'up to 2 kg',
+                contactTitle: '📞 Contact Us', labelName: 'Full Name', labelEmail: 'Email', labelMessage: 'Message', submitBtn: 'Send',
+                footerText: 'Kazpost JSC | Mail Delivery Department', searchPlaceholder: 'Search product number...',
+                statuses: { delivered: '✅ Delivered', onway: '🚚 On the way', delayed: '⏰ Delayed' },
+                alertMsg: 'Thank you! Your message has been received.',
+                namePlaceholder: 'Enter your name', emailPlaceholder: 'example@mail.com', msgPlaceholder: 'Write your question...'
+            }
+        };
+
+        let currentLang = 'kk';
+
+        function renderGoodsTable() {
+            const tbody = document.getElementById('goodsTableBody');
+            const cityTrans = cityTranslations[currentLang];
+            const statuses = translations[currentLang].statuses;
+            const locTrans = locationTranslations[currentLang];
+            tbody.innerHTML = '';
+            goodsData.forEach(item => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = item.id;
+                row.insertCell(1).textContent = cityTrans[item.from] || item.from;
+                row.insertCell(2).textContent = cityTrans[item.to] || item.to;
+                row.insertCell(3).textContent = locTrans[item.locationRaw] || item.locationRaw;
+                const cellStatus = row.insertCell(4);
+                cellStatus.textContent = statuses[item.statusCode] || item.statusCode;
+                if (item.statusCode === 'delivered') cellStatus.style.color = 'green';
+                else if (item.statusCode === 'onway') cellStatus.style.color = 'orange';
+                else if (item.statusCode === 'delayed') cellStatus.style.color = 'red';
+            });
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+            document.getElementById('logoText').textContent = t.logoText;
+            document.getElementById('navHome').textContent = t.navHome;
+            document.getElementById('navMail').textContent = t.navMail;
+            document.getElementById('navMoney').textContent = t.navMoney;
+            document.getElementById('navLogistics').textContent = t.navLogistics;
+            document.getElementById('navBanking').textContent = t.navBanking;
+            document.getElementById('pageHeaderTitle').innerHTML = t.pageHeaderTitle;
+            document.getElementById('pageHeaderDesc').textContent = t.pageHeaderDesc;
+            document.getElementById('infoTitle').innerHTML = '<i class="fas fa-info-circle"></i> ' + t.infoTitle;
+            document.getElementById('info1').innerHTML = t.info1;
+            document.getElementById('info2').innerHTML = t.info2;
+            document.getElementById('info3').innerHTML = t.info3;
+            document.getElementById('goodsTh1').textContent = t.goodsTh1;
+            document.getElementById('goodsTh2').textContent = t.goodsTh2;
+            document.getElementById('goodsTh3').textContent = t.goodsTh3;
+            document.getElementById('goodsTh4').textContent = t.goodsTh4;
+            document.getElementById('goodsTh5').textContent = t.goodsTh5;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('tableTitle').textContent = t.tableTitle;
+            document.getElementById('th1').textContent = t.th1;
+            document.getElementById('th2').textContent = t.th2;
+            document.getElementById('th3').textContent = t.th3;
+            document.getElementById('row1Type').textContent = t.row1Type;
+            document.getElementById('row1Weight').textContent = t.row1Weight;
+            document.getElementById('row2Type').textContent = t.row2Type;
+            document.getElementById('row2Weight').textContent = t.row2Weight;
+            document.getElementById('row3Type').textContent = t.row3Type;
+            document.getElementById('row3Weight').textContent = t.row3Weight;
+            document.getElementById('row4Type').textContent = t.row4Type;
+            document.getElementById('row4Weight').textContent = t.row4Weight;
+            document.getElementById('contactTitle').innerHTML = t.contactTitle;
+            document.getElementById('labelName').textContent = t.labelName;
+            document.getElementById('labelEmail').textContent = t.labelEmail;
+            document.getElementById('labelMessage').textContent = t.labelMessage;
+            document.getElementById('submitBtn').textContent = t.submitBtn;
+            document.getElementById('footerText').innerHTML = '© ' + new Date().getFullYear() + ' ' + t.footerText;
+            document.getElementById('pageTitle').textContent = t.pageHeaderTitle + ' | Қазпочта';
+
+            // Placeholder мәтіндерді аудару
+            document.getElementById('name').placeholder = t.namePlaceholder;
+            document.getElementById('email').placeholder = t.emailPlaceholder;
+            document.getElementById('message').placeholder = t.msgPlaceholder;
+
+            renderGoodsTable();
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) btn.classList.add('active');
+            });
+        }
+
+        function searchTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const table = document.getElementById('goodsTable');
+            const tr = table.getElementsByTagName('tr');
+            for (let i = 1; i < tr.length; i++) {
+                const td = tr[i].getElementsByTagName('td')[0];
+                if (td) {
+                    const txtValue = td.textContent || td.innerText;
+                    tr[i].style.display = txtValue.toUpperCase().indexOf(filter) > -1 ? '' : 'none';
+                }
+            }
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => changeLanguage(btn.dataset.lang));
+        });
+        document.getElementById('feedbackForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert(translations[currentLang].alertMsg);
+            this.reset();
+            // Плейсхолдерлерді қайта орнату (тіл бойынша)
+            document.getElementById('name').placeholder = translations[currentLang].namePlaceholder;
+            document.getElementById('email').placeholder = translations[currentLang].emailPlaceholder;
+            document.getElementById('message').placeholder = translations[currentLang].msgPlaceholder;
+        });
+        window.searchTable = searchTable;
+        changeLanguage('kk');
+    </script>
+</body>
+
+</html>

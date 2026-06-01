@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Қазпочта қызметтерінің веб-порталы</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            background: #f8f9fc;
+            color: #333;
+            padding-top: 90px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        header {
+            background: #0033a0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffcc00;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .lang-btn.active {
+            background: #ffcc00;
+            color: #0033a0;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0033a0, #00a3e0);
+            color: white;
+            text-align: center;
+            padding: 110px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            background: #ffcc00;
+            color: #0033a0;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .purpose-block {
+            background: #0033a0;
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .purpose-block h2 {
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+
+        .purpose-block p {
+            max-width: 850px;
+            margin: 15px auto;
+        }
+
+        .info-block {
+            background: #e8eeff;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 50px auto;
+            border-left: 6px solid #0033a0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-block h3 {
+            color: #0033a0;
+            margin-bottom: 15px;
+        }
+
+        .info-block ul {
+            margin-left: 20px;
+        }
+
+        .info-block li {
+            margin-bottom: 10px;
+        }
+
+        .services {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .services h2 {
+            color: #0033a0;
+            margin-bottom: 45px;
+            font-size: 2.2rem;
+        }
+
+        .service-grid {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: inherit;
+            flex: 1;
+            min-width: 240px;
+            max-width: 260px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: #0033a0;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            color: #0033a0;
+        }
+
+        .contact-form {
+            background: #eef2ff;
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .contact-form h2 {
+            color: #0033a0;
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background: #0033a0;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #00257a;
+        }
+
+        /* CHAT BOX стильдері */
+        .chat-container {
+            max-width: 600px;
+            margin: 30px auto 0;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #0033a0;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f9f9f9;
+            text-align: left;
+        }
+
+        .chat-message-user {
+            background: #0033a0;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 18px;
+            margin: 8px 0;
+            text-align: right;
+            max-width: 80%;
+            margin-left: auto;
+        }
+
+        .chat-message-bot {
+            background: #e8eeff;
+            color: #333;
+            padding: 10px 15px;
+            border-radius: 18px;
+            margin: 8px 0;
+            text-align: left;
+            max-width: 80%;
+        }
+
+        .loading {
+            color: #0033a0;
+            font-style: italic;
+            padding: 10px;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer p {
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .service-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .service-card {
+                width: 100%;
+                max-width: 100%;
+            }
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container header-content">
+        <div class="logo">
+            <img src="c:\Users\polat\Desktop\Диплом\Сайт\Изображения\images-removebg-preview.png" alt="Қазпочта логотипі">
+            <span id="logoText">Қазпочта АҚ</span>
+        </div>
+        <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="kk">ҚАЗ</button>
+            <button class="lang-btn" data-lang="ru">РУС</button>
+            <button class="lang-btn" data-lang="en">ENG</button>
+        </div>
+        <nav>
+            <a href="index.html" id="navHome">Басты бет</a>
+            <a href="postal-delivery.html" id="navMail">Почта жеткізу</a>
+            <a href="money-transfers.html" id="navMoney">Аударымдар</a>
+            <a href="logistics.html" id="navLogistics">Логистика</a>
+            <a href="banking.html" id="navBanking">Банк ісі</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1 id="heroTitle">Қазпочта қызметтерінің веб-порталы</h1>
+        <p id="heroDesc">Почталық жеткізу, логистика және қаржылық қызметтер туралы ақпараттық жүйе.</p>
+        <a href="#services" class="btn" id="heroBtn">Қызметтермен танысу</a>
+    </div>
+</section>
+
+<section class="purpose-block">
+    <div class="container">
+        <h2 id="purposeTitle"><i class="fas fa-question-circle"></i> Жоба туралы</h2>
+        <p id="purposeText1">Бұл веб-сайт дипломдық жоба ретінде жасалған.</p>
+        <p id="purposeText2">Жобаның мақсаты — пайдаланушыларға «Қазпочта» қызметтері туралы ақпарат беру.</p>
+        <p id="purposeText3">Сайт оқу және демонстрациялық мақсатта жасалған.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="info-block">
+        <h3 id="infoTitle"><i class="fas fa-info-circle"></i> Сайт мүмкіндіктері</h3>
+        <ul>
+            <li id="info1">📌 Почталық қызметтер туралы ақпарат</li>
+            <li id="info2">📌 Онлайн жөнелтім бақылау</li>
+            <li id="info3">📌 Қаржылық қызметтер бөлімі</li>
+            <li id="info4">📌 Логистика туралы ақпарат</li>
+            <li id="info5">📌 Кері байланыс формасы</li>
+        </ul>
+    </div>
+</div>
+
+<section class="services" id="services">
+    <div class="container">
+        <h2 id="servicesTitle">📦 Негізгі қызметтер</h2>
+        <div class="service-grid">
+            <a href="postal-delivery.html" class="service-card">
+                <i class="fas fa-envelope-open-text"></i>
+                <h3 id="service1Title">Почта жеткізу</h3>
+                <p id="service1Desc">Жөнелтімдерді жеткізу және бақылау</p>
+            </a>
+            <a href="money-transfers.html" class="service-card">
+                <i class="fas fa-money-bill-wave"></i>
+                <h3 id="service2Title">Аударымдар</h3>
+                <p id="service2Desc">Қазақстан бойынша ақша аудару</p>
+            </a>
+            <a href="logistics.html" class="service-card">
+                <i class="fas fa-box"></i>
+                <h3 id="service3Title">Логистика</h3>
+                <p id="service3Desc">Заманауи логистикалық шешімдер</p>
+            </a>
+            <a href="banking.html" class="service-card">
+                <i class="fas fa-credit-card"></i>
+                <h3 id="service4Title">Банк қызметтері</h3>
+                <p id="service4Desc">Қаржылық және банктік операциялар</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="contact-form">
+    <div class="container">
+        <h2 id="contactTitle">📞 Бізбен хабарласыңыз</h2>
+
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label for="name" id="labelName">Аты-жөніңіз</label>
+                <input type="text" id="name" placeholder="Атыңызды енгізіңіз" required>
+            </div>
+            <div class="form-group">
+                <label for="email" id="labelEmail">Электронды пошта</label>
+                <input type="email" id="email" placeholder="example@mail.com" required>
+            </div>
+            <div class="form-group">
+                <label for="service" id="labelService">Қызмет түрі</label>
+                <select id="service">
+                    <option id="serviceOpt1" value="Почта жеткізу">Почта жеткізу</option>
+                    <option id="serviceOpt2" value="Аударымдар">Аударымдар</option>
+                    <option id="serviceOpt3" value="Логистика">Логистика</option>
+                    <option id="serviceOpt4" value="Банк қызметтері">Банк қызметтері</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message" id="labelMessage">Хабарлама</label>
+                <textarea id="message" rows="5" placeholder="Сұрағыңызды жазыңыз..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn" id="submitBtn">Жіберу</button>
+        </form>
+
+        <!-- CHAT BOX -->
+        <div class="chat-container">
+            <div class="chat-header">🤖 Қазпочта AI көмекшісі</div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message-bot">Сәлем! Мен сізге көмектесемін. Сұрағыңызды жазыңыз.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p id="footerText1">© <span id="year"></span> Қазпочта қызметтерінің веб-порталы</p>
+        <p id="footerText2">Бұл сайт оқу және дипломдық жоба ретінде жасалған.</p>
+        <p id="footerNote">Ресми «Қазпочта» сайты болып табылмайды.</p>
+        <p id="footerText3">Байланыс орталығы: 1414</p>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const translations = {
+        kk: {
+            logoText: 'Қазпочта АҚ',
+            navHome: 'Басты бет',
+            navMail: 'Почта жеткізу',
+            navMoney: 'Аударымдар',
+            navLogistics: 'Логистика',
+            navBanking: 'Банк ісі',
+            heroTitle: 'Қазпочта қызметтерінің веб-порталы',
+            heroDesc: 'Почталық жеткізу, логистика және қаржылық қызметтер туралы ақпараттық жүйе.',
+            heroBtn: 'Қызметтермен танысу',
+            purposeTitle: 'Жоба туралы',
+            purposeText1: 'Бұл веб-сайт дипломдық жоба ретінде жасалған.',
+            purposeText2: 'Жобаның мақсаты — пайдаланушыларға «Қазпочта» қызметтері туралы ақпарат беру.',
+            purposeText3: 'Сайт оқу және демонстрациялық мақсатта жасалған.',
+            infoTitle: 'Сайт мүмкіндіктері',
+            info1: '📌 Почталық қызметтер туралы ақпарат',
+            info2: '📌 Онлайн жөнелтім бақылау',
+            info3: '📌 Қаржылық қызметтер бөлімі',
+            info4: '📌 Логистика туралы ақпарат',
+            info5: '📌 Кері байланыс формасы',
+            servicesTitle: '📦 Негізгі қызметтер',
+            service1Title: 'Почта жеткізу',
+            service1Desc: 'Жөнелтімдерді жеткізу және бақылау',
+            service2Title: 'Аударымдар',
+            service2Desc: 'Қазақстан бойынша ақша аудару',
+            service3Title: 'Логистика',
+            service3Desc: 'Заманауи логистикалық шешімдер',
+            service4Title: 'Банк қызметтері',
+            service4Desc: 'Қаржылық және банктік операциялар',
+            contactTitle: '📞 Бізбен хабарласыңыз',
+            labelName: 'Аты-жөніңіз',
+            labelEmail: 'Электронды пошта',
+            labelService: 'Қызмет түрі',
+            serviceOpt1: 'Почта жеткізу',
+            serviceOpt2: 'Аударымдар',
+            serviceOpt3: 'Логистика',
+            serviceOpt4: 'Банк қызметтері',
+            labelMessage: 'Хабарлама',
+            submitBtn: 'Жіберу',
+            footerText1: 'Қазпочта қызметтерінің веб-порталы',
+            footerText2: 'Бұл сайт оқу және дипломдық жоба ретінде жасалған.',
+            footerText3: 'Байланыс орталығы: 1414',
+            footerNote: 'Ресми «Қазпочта» сайты болып табылмайды.',
+            alertMsg: 'Рахмет! Сіздің хабарламаңыз қабылданды.',
+            placeholderName: 'Атыңызды енгізіңіз',
+            placeholderEmail: 'example@mail.com',
+            placeholderMessage: 'Сұрағыңызды жазыңыз...'
+        },
+        ru: {
+            logoText: 'АО Казпочта',
+            navHome: 'Главная',
+            navMail: 'Почтовая доставка',
+            navMoney: 'Денежные переводы',
+            navLogistics: 'Логистика',
+            navBanking: 'Банковские услуги',
+            heroTitle: 'Веб-портал услуг Казпочты',
+            heroDesc: 'Информационная система о почтовой доставке, логистике и финансовых услугах.',
+            heroBtn: 'Ознакомиться с услугами',
+            purposeTitle: 'О проекте',
+            purposeText1: 'Этот веб-сайт создан как дипломный проект.',
+            purposeText2: 'Цель проекта — предоставить пользователям информацию об услугах «Казпочта».',
+            purposeText3: 'Сайт создан в образовательных и демонстрационных целях.',
+            infoTitle: 'Возможности сайта',
+            info1: '📌 Информация о почтовых услугах',
+            info2: '📌 Онлайн отслеживание отправлений',
+            info3: '📌 Раздел финансовых услуг',
+            info4: '📌 Информация о логистике',
+            info5: '📌 Форма обратной связи',
+            servicesTitle: '📦 Основные услуги',
+            service1Title: 'Почтовая доставка',
+            service1Desc: 'Доставка и отслеживание отправлений',
+            service2Title: 'Денежные переводы',
+            service2Desc: 'Перевод денег по Казахстану',
+            service3Title: 'Логистика',
+            service3Desc: 'Современные логистические решения',
+            service4Title: 'Банковские услуги',
+            service4Desc: 'Финансовые и банковские операции',
+            contactTitle: '📞 Свяжитесь с нами',
+            labelName: 'Ваше имя',
+            labelEmail: 'Электронная почта',
+            labelService: 'Тип услуги',
+            serviceOpt1: 'Почтовая доставка',
+            serviceOpt2: 'Денежные переводы',
+            serviceOpt3: 'Логистика',
+            serviceOpt4: 'Банковские услуги',
+            labelMessage: 'Сообщение',
+            submitBtn: 'Отправить',
+            footerText1: 'Веб-портал услуг Казпочты',
+            footerText2: 'Этот сайт создан как учебный и дипломный проект.',
+            footerText3: 'Контакт-центр: 1414',
+            footerNote: 'Не является официальным сайтом «Казпочта».',
+            alertMsg: 'Спасибо! Ваше сообщение принято.',
+            placeholderName: 'Введите ваше имя',
+            placeholderEmail: 'example@mail.com',
+            placeholderMessage: 'Напишите ваш вопрос...'
+        },
+        en: {
+            logoText: 'Kazpost JSC',
+            navHome: 'Home',
+            navMail: 'Mail Delivery',
+            navMoney: 'Money Transfers',
+            navLogistics: 'Logistics',
+            navBanking: 'Banking',
+            heroTitle: 'Kazpost Services Web Portal',
+            heroDesc: 'Information system about postal delivery, logistics and financial services.',
+            heroBtn: 'Explore Services',
+            purposeTitle: 'About the Project',
+            purposeText1: 'This website was created as a diploma project.',
+            purposeText2: 'The goal is to provide information about Kazpost services.',
+            purposeText3: 'The site is made for educational and demonstration purposes.',
+            infoTitle: 'Website Features',
+            info1: '📌 Information about postal services',
+            info2: '📌 Online shipment tracking',
+            info3: '📌 Financial services section',
+            info4: '📌 Logistics information',
+            info5: '📌 Feedback form',
+            servicesTitle: '📦 Main Services',
+            service1Title: 'Mail Delivery',
+            service1Desc: 'Delivery and tracking of shipments',
+            service2Title: 'Money Transfers',
+            service2Desc: 'Money transfers within Kazakhstan',
+            service3Title: 'Logistics',
+            service3Desc: 'Modern logistics solutions',
+            service4Title: 'Banking Services',
+            service4Desc: 'Financial and banking operations',
+            contactTitle: '📞 Contact Us',
+            labelName: 'Full Name',
+            labelEmail: 'Email',
+            labelService: 'Service Type',
+            serviceOpt1: 'Mail Delivery',
+            serviceOpt2: 'Money Transfers',
+            serviceOpt3: 'Logistics',
+            serviceOpt4: 'Banking Services',
+            labelMessage: 'Message',
+            submitBtn: 'Send',
+            footerText1: 'Kazpost Services Web Portal',
+            footerText2: 'This site was created as an educational and diploma project.',
+            footerText3: 'Contact center: 1414',
+            footerNote: 'Not an official Kazpost website.',
+            alertMsg: 'Thank you! Your message has been received.',
+            placeholderName: 'Enter your name',
+            placeholderEmail: 'example@mail.com',
+            placeholderMessage: 'Write your question...'
+        }
+    };
+
+    let currentLang = 'kk';
+
+    function changeLanguage(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+
+        document.getElementById('logoText').textContent = t.logoText;
+        document.getElementById('navHome').textContent = t.navHome;
+        document.getElementById('navMail').textContent = t.navMail;
+        document.getElementById('navMoney').textContent = t.navMoney;
+        document.getElementById('navLogistics').textContent = t.navLogistics;
+        document.getElementById('navBanking').textContent = t.navBanking;
+        document.getElementById('heroTitle').textContent = t.heroTitle;
+        document.getElementById('heroDesc').textContent = t.heroDesc;
+        document.getElementById('heroBtn').textContent = t.heroBtn;
+        document.getElementById('purposeTitle').innerHTML = `<i class="fas fa-question-circle"></i> ${t.purposeTitle}`;
+        document.getElementById('purposeText1').textContent = t.purposeText1;
+        document.getElementById('purposeText2').textContent = t.purposeText2;
+        document.getElementById('purposeText3').textContent = t.purposeText3;
+        document.getElementById('infoTitle').innerHTML = `<i class="fas fa-info-circle"></i> ${t.infoTitle}`;
+        document.getElementById('info1').innerHTML = t.info1;
+        document.getElementById('info2').innerHTML = t.info2;
+        document.getElementById('info3').innerHTML = t.info3;
+        document.getElementById('info4').innerHTML = t.info4;
+        document.getElementById('info5').innerHTML = t.info5;
+        document.getElementById('servicesTitle').innerHTML = t.servicesTitle;
+        document.getElementById('service1Title').textContent = t.service1Title;
+        document.getElementById('service1Desc').textContent = t.service1Desc;
+        document.getElementById('service2Title').textContent = t.service2Title;
+        document.getElementById('service2Desc').textContent = t.service2Desc;
+        document.getElementById('service3Title').textContent = t.service3Title;
+        document.getElementById('service3Desc').textContent = t.service3Desc;
+        document.getElementById('service4Title').textContent = t.service4Title;
+        document.getElementById('service4Desc').textContent = t.service4Desc;
+        document.getElementById('contactTitle').innerHTML = t.contactTitle;
+        document.getElementById('labelName').textContent = t.labelName;
+        document.getElementById('labelEmail').textContent = t.labelEmail;
+        document.getElementById('labelService').textContent = t.labelService;
+        document.getElementById('serviceOpt1').textContent = t.serviceOpt1;
+        document.getElementById('serviceOpt2').textContent = t.serviceOpt2;
+        document.getElementById('serviceOpt3').textContent = t.serviceOpt3;
+        document.getElementById('serviceOpt4').textContent = t.serviceOpt4;
+        document.getElementById('labelMessage').textContent = t.labelMessage;
+        document.getElementById('submitBtn').textContent = t.submitBtn;
+        document.getElementById('footerText1').innerHTML = `© ${new Date().getFullYear()} ${t.footerText1}`;
+        document.getElementById('footerText2').textContent = t.footerText2;
+        document.getElementById('footerText3').textContent = t.footerText3;
+        document.getElementById('footerNote').textContent = t.footerNote;
+        document.getElementById('name').placeholder = t.placeholderName;
+        document.getElementById('email').placeholder = t.placeholderEmail;
+        document.getElementById('message').placeholder = t.placeholderMessage;
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-lang') === lang) {
+                btn.classList.add('active');
+            }
+        });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            changeLanguage(this.getAttribute('data-lang'));
+        });
+    });
+
+    // AI CHAT функционалы
+    const chatMessages = document.getElementById('chatMessages');
+    const messageInput = document.getElementById('message');
+    const serviceSelect = document.getElementById('service');
+
+    async function sendToAI(message, service) {
+        try {
+            const response = await fetch("https://kazpost-ai.onrender.com/ask", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: message,
+                    service: service
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            return data.answer;
+        } catch (error) {
+            console.error("AI қатесі:", error);
+            return "AI серверіне қосылу мүмкін болмады. Серверді іске қосыңыз (node server.js)";
+        }
+    }
+
+    // Форма жіберу
+    const form = document.getElementById('feedbackForm');
+    
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const service = serviceSelect.options[serviceSelect.selectedIndex].text;
+        const userMessage = messageInput.value.trim();
+
+        if (!userMessage) {
+            alert("Хабарлама енгізіңіз!");
+            return;
+        }
+
+        // Қолданушының хабарын чатқа қосу
+        const userDiv = document.createElement('div');
+        userDiv.className = 'chat-message-user';
+        userDiv.innerHTML = `${userMessage}`;
+        chatMessages.appendChild(userDiv);
+        
+        // Жүктелу индикаторы
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'loading';
+        loadingDiv.id = 'loadingMsg';
+        loadingDiv.innerHTML = 'Жауап жазылуда...';
+        chatMessages.appendChild(loadingDiv);
+        
+        // Оңтайлы скролл
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // AI-ға жіберу
+        const aiResponse = await sendToAI(userMessage, service);
+
+        // Жүктелу индикаторын өшіру
+        document.getElementById('loadingMsg')?.remove();
+
+        // AI жауабын қосу
+        const botDiv = document.createElement('div');
+        botDiv.className = 'chat-message-bot';
+        botDiv.innerHTML = aiResponse;
+        chatMessages.appendChild(botDiv);
+        
+        // Хабарлама өрісін тазарту
+        messageInput.value = '';
+        
+        // Оңтайлы скролл
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        
+        // Кері байланыс формасын тазарту (опционально)
+        // Бірақ аты-жөн, email қалдыруға болады
+    });
+
+    changeLanguage('kk');
+</script>
+
+</body>
+</html>
